@@ -128,7 +128,45 @@ FinanzasPers/
 
 ---
 
-## 📦 Releases
+## � Despliegue y Compilación (Expo & EAS)
+
+El proyecto utiliza **Expo Application Services (EAS)** para facilitar la generación de binarios nativos sin necesidad de configurar Android Studio o Xcode localmente.
+
+### 1. Requisitos Previos
+- Tener una cuenta en [Expo.dev](https://expo.dev/).
+- Instalar EAS CLI globalmente: `npm install -g eas-cli`.
+- Iniciar sesión: `eas login`.
+
+### 2. Configuración de EAS (`eas.json`)
+El archivo `eas.json` define los perfiles de compilación. Hemos configurado el perfil `preview` para generar archivos APK instalables directamente.
+
+```json
+{
+  "build": {
+    "preview": {
+      "android": {
+        "buildType": "apk"
+      }
+    }
+  }
+}
+```
+
+### 3. Generar APK de Android
+Para generar una versión de prueba (APK) que puedas instalar en cualquier dispositivo Android, ejecuta:
+
+```bash
+eas build --platform android --profile preview
+```
+
+**Nota:** Durante el proceso, EAS te preguntará si deseas generar las credenciales de Android (Keystore). Di que **sí** para que Expo las gestione automáticamente.
+
+### 4. Monitoreo y Descarga
+Una vez lanzado el comando, puedes seguir el progreso en la terminal o en el dashboard de Expo. Al finalizar, obtendrás un enlace de descarga o un código QR para instalar la app.
+
+---
+
+## �📦 Releases
 
 Las versiones compiladas listas para instalar en Android se encuentran en:
 👉 **[GitHub Releases](https://github.com/RubenGarcia11/FinanzasPersonales/releases)**
